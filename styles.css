@@ -323,7 +323,7 @@ a.ring:focus-visible .bow{outline:2px solid var(--oxblood);outline-offset:5px}
 .duo article+article{padding-left:clamp(1rem,3vw,3rem)}
 .duo svg{margin-inline:auto}
 .duo p:last-child{margin-inline:auto}
-.closing{max-width:none;border-top:0;position:relative;font-size:clamp(1.05rem,1.95vw,1.7rem)}
+.closing{max-width:none;border-top:0;position:relative;font-size:clamp(1.05rem,1.95vw,1.7rem);text-align:center;font-weight:700;color:var(--gold)}
 .closing::before{content:"";position:absolute;top:0;left:50%;width:min(16rem,40%);height:1px;background:var(--rule-ivory);transform:translateX(-50%)}
 @media (min-width:861px){.closing{white-space:nowrap}}
 
