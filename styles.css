@@ -362,11 +362,12 @@ a.ring:focus-visible .bow{outline:2px solid var(--oxblood);outline-offset:5px}
 .veiled ul{margin-bottom:0}
 .every{margin-top:clamp(2rem,3.5vw,3rem);padding:clamp(1.5rem,3vw,2.25rem) 0;border-block:1px solid var(--rule-ivory);text-align:center}
 .every h3{font-size:clamp(1.4rem,2.2vw,1.8rem);font-weight:500;margin-bottom:1rem}
-.every ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.75rem;color:var(--ink)}
+.every ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.25rem;color:var(--ink)}
 .every li{position:relative;padding-left:1.4rem}
 .every li::before{content:"";position:absolute;left:.1rem;top:.62em;width:.42rem;height:.42rem;background:var(--brass);transform:rotate(45deg)}
 .packages .fine{max-width:none;text-align:center;font-size:.95rem}
 @media (min-width:861px){.packages .fine{white-space:nowrap}}
+@media (min-width:861px){.every ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:60rem;margin-inline:auto;gap:2.5rem;text-align:left}}
 @media (max-width:860px){.every ul{flex-direction:column;align-items:flex-start;width:fit-content;max-width:100%;margin-inline:auto;text-align:left}}
 
 /* Why: brand-gold title, stronger headings and body for legibility */
