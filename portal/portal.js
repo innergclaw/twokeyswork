@@ -18,8 +18,8 @@
 
   // ---------- vocabulary ----------
   const STAGES = [['onboarding', 'Onboarding'], ['audit', 'Audit'], ['design', 'Design'], ['build', 'Build'], ['review', 'Review'], ['launched', 'Launch']];
-  const STATUS = { onboarding: 'Onboarding', audit: 'Audit', design: 'Design', build: 'Build', review: 'Review', launched: 'Launched', care: 'Care plan', paused: 'Paused' };
-  const STATUS_ORDER = ['onboarding', 'audit', 'design', 'build', 'review', 'launched', 'care', 'paused'];
+  const STATUS = { lead: 'Lead', onboarding: 'Onboarding', audit: 'Audit', design: 'Design', build: 'Build', review: 'Review', launched: 'Launched', care: 'Care plan', paused: 'Paused' };
+  const STATUS_ORDER = ['lead', 'onboarding', 'audit', 'design', 'build', 'review', 'launched', 'care', 'paused'];
   const ACTIVE = ['onboarding', 'audit', 'design', 'build', 'review'];
   const PACKAGES = { 'One Key': 100000, 'Two Keys': 220000, 'Key Rings': null, Custom: null };
   const MS_STATUS = { upcoming: 'Upcoming', in_progress: 'In progress', done: 'Done' };
@@ -159,7 +159,7 @@
     const i = STAGES.findIndex(([s]) => s === p.status);
     return i < 0 ? 0 : pct(i, STAGES.length - 1);
   }
-  const stagePill = (s) => `<span class="pill ${s === 'paused' ? 'mute' : s === 'launched' || s === 'care' ? 'ok' : s === 'review' ? 'ox' : 'brass'}">${esc(STATUS[s])}</span>`;
+  const stagePill = (s) => `<span class="pill ${s === 'paused' || s === 'lead' ? 'mute' : s === 'launched' || s === 'care' ? 'ok' : s === 'review' ? 'ox' : 'brass'}">${esc(STATUS[s])}</span>`;
   const meter = (v, cls = '') => `<div class="meter ${cls}" role="img" aria-label="${v}%"><i style="width:${Math.min(100, Math.max(0, v))}%"></i></div>`;
   const launchText = (p) => {
     if (p.status === 'launched' || p.status === 'care') return ['Live', 'Launched'];
@@ -461,6 +461,7 @@
     if (view === 'creative') {
       const creative = CREATIVE.slice(0, 3).map(([k, l, hint]) => [k, l, hint, d.projects.filter((p) => p.creative_status === k && p.status !== 'paused')]);
       const week = deadlineItems(d.projects, d.tasks, d.invoices, d.milestones).filter((x) => daysUntil(x.date) <= 7);
+      const leads = d.projects.filter((p) => p.status === 'lead');
       body = `
         <div class="grid cols-main">
           <div class="stack">
@@ -471,6 +472,7 @@
                   <p class="meta" style="margin-top:.2rem"><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.phone ? ' · ' + esc(r.phone) : ''}</p></div>
                 <div class="end" style="flex-direction:column;align-items:flex-end">${r.status === 'new' ? '<span class="pill solid plain">New</span>' : '<span class="pill brass">Contacted</span>'}
                   <div class="actions" style="margin-top:.35rem">${r.status === 'new' ? `<button class="btn btn-line btn-sm" type="button" data-contacted="${r.id}">Mark contacted</button>` : ''}<button class="btn btn-ox btn-sm" type="button" data-start="${r.id}">Start project</button></div></div></li>`).join('')}</ul>` : '<p class="empty">No new requests. New form inquiries land here.</p>'}
+              ${leads.length ? `<p class="label" style="margin:1.1rem 0 .4rem">Leads in conversation <span>${leads.length}</span></p><ul class="rows">${leads.map((p) => projectRow(p)).join('')}</ul>` : ''}
             </section>
             <section class="card"><div class="card-head"><h2>Waiting on creative</h2><span class="hint">Set the creative stage in each project</span></div>
               <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))">${creative.map(([k, l, hint, list]) => `
@@ -975,6 +977,7 @@
   }
   function track(status) {
     if (status === 'paused') return `<p class="track-note">This project is paused. We’ll pick it back up together.</p>`;
+    if (status === 'lead') return `<p class="track-note">Lead. Not signed yet. Move it to Onboarding in Settings once they sign.</p>`;
     const idx = status === 'care' ? STAGES.length : STAGES.findIndex(([s]) => s === status);
     return `<ol class="track" aria-label="Project stage">${STAGES.map(([s, label], i) => `<li class="${i < idx || (status === 'launched' && i === idx) ? 'done' : i === idx ? 'now' : ''}" ${i === idx ? 'aria-current="step"' : ''}>${label}</li>`).join('')}</ol>`;
   }
