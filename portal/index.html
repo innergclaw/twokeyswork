@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Client Portal · Two Keys</title>
+<title>Portal · Two Keys</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#191716">
@@ -11,33 +11,15 @@
 <link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
 <link rel="preload" href="../fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="portal.css?v=20261214a">
+<link rel="stylesheet" href="portal.css?v=20261214c">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="bar">
-  <div class="bar-row">
-    <a class="brand" href="../" aria-label="Two Keys home">
-      <img src="../brand/keys-sm.webp" alt="" width="160" height="136">
-      <span><b>Two Keys</b><small id="bar-label">Client Portal</small></span>
-    </a>
-    <div class="who" id="who" hidden>
-      <span id="who-name"></span>
-      <button class="link-btn" type="button" id="sign-out">Sign out</button>
-    </div>
-  </div>
-</header>
-
-<main id="main" tabindex="-1">
-  <div id="view" aria-live="polite">
-    <div class="loading" role="status"><span class="spinner" aria-hidden="true"></span>Opening your portal…</div>
-  </div>
-</main>
-
+<div id="app">
+  <div class="loading" role="status"><span class="spinner" aria-hidden="true"></span>Opening your portal…</div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
 <script src="vendor/supabase.js?v=2.120.0"></script>
-<script src="portal.js?v=20261214a"></script>
+<script src="portal.js?v=20261214c"></script>
 </body>
 </html>
