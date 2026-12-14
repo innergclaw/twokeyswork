@@ -84,9 +84,9 @@
   });
 
   /* ---------- Inquiry form ----------
-     Keeps the live site's working delivery path (Supabase `inquiries` table,
-     columns name / email / business / message). The four new questions are
-     folded into `message` so no database change is needed. */
+     Sends to Supabase project two-keys-inquiries, table `inquiries`.
+     Each answer has its own column; `message` keeps a readable summary.
+     Visitors can only insert; status and notes are set from the dashboard. */
   const form = document.getElementById('inquiry-form');
   const status = document.getElementById('form-status');
   const button = form.querySelector('button[type=submit]');
@@ -145,17 +145,34 @@
     // Honeypot: bots fill hidden fields. Show the normal confirmation, send nothing.
     if (form.elements.website.value) { form.reset(); popup(true); return; }
 
+    // Where the visitor came from (UTM tags or ?ref=), for this visit only. No cookies.
+    const source = (() => {
+      const q = new URLSearchParams(location.search);
+      const parts = ['utm_source', 'utm_medium', 'utm_campaign'].map(k => (q.get(k) || '').trim()).filter(Boolean);
+      if (!parts.length && q.get('ref')) parts.push(q.get('ref').trim());
+      const tag = parts.map(x => x.replace(/[^\w .:/+-]/g, '').slice(0, 40)).filter(Boolean).join(' / ');
+      try { if (tag) sessionStorage.setItem('tk-source', tag); return tag || sessionStorage.getItem('tk-source') || ''; } catch { return tag; }
+    })();
+
     const payload = {
       name: v('name'),
       email: v('email'),
       business: v('business'),
+      phone: v('phone'),
+      online: v('online'),
+      missing: v('missing'),
+      goal: v('goal'),
+      timeline: v('timeline'),
+      source: source ? 'twokeyswork.com / ' + source : 'twokeyswork.com',
+      page: location.pathname,
+      // Full readable summary, kept for email and older views
       message: [
         `Phone: ${v('phone')}`,
         `Online: ${v('online')}`,
         `What's missing: ${v('missing')}`,
         `Goal: ${v('goal')}`,
         `Timeline: ${v('timeline')}`,
-        `Source: Two Keys v2 inquiry form`
+        `Source: ${source ? 'twokeyswork.com / ' + source : 'twokeyswork.com'}`
       ].join('\n\n')
     };
 
